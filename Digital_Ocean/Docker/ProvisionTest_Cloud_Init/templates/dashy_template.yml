@@ -92,13 +92,13 @@ sections:
   items:
   - title: Nginx01 Webserver
     icon: favicon
-    url: http://[203.0.113.14]  
+    url: http://203.0.113.14
     description: Nginx Webserver 1
     tags: [webserver, nginx, network]
     
   - title: Nginx02 Webserver
     icon: favicon
-    url: http://[203.0.113.15]  
+    url: http://203.0.113.15
     description: Nginx Webserver 2
     tags: [webserver, nginx, network]
     
@@ -162,7 +162,7 @@ sections:
     description: Ubuntu 23.10 server in Azure
     tags: [azure, ubuntu, server]
 
-- name: Security - HONEYPOTIP
+- name: HoneyPot - 203.0.113.12
   icon: fa-solid fa-honey-pot
   items:
   - title: HoneyPot01
