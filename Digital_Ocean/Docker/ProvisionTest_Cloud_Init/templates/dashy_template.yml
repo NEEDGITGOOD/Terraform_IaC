@@ -167,6 +167,6 @@ sections:
   items:
   - title: HoneyPot01
     icon: fas fa-honey-pot
-    url: http://203.0.113.10:64297  
+    url: http://203.0.113.12:64297  
     description: HoneyPot Debian server
     tags: [honeypot, security, debian] 
