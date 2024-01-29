@@ -38,3 +38,9 @@ endpoints:
     interval: 5m
     conditions:
       - "[CONNECTED] == true"
+
+  - name: HoneyPot
+    url: "icmp://203.0.113.10"
+    interval: 5m
+    conditions:
+      - "[CONNECTED] == true"
