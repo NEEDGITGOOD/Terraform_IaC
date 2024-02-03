@@ -397,7 +397,7 @@ resource "digitalocean_firewall" "docker02_firewall" {
   inbound_rule {
     protocol         = "tcp"
     port_range       = "22"
-    source_addresses = ["203.0.113.11"]
+    source_addresses = ["203.0.113.11", "${digitalocean_droplet.Docker01.ipv4_address}"]
   }
 
  ## Outbound Rules (allow to any)
@@ -478,22 +478,6 @@ resource "digitalocean_firewall" "docker03_firewall" {
     source_addresses = ["203.0.113.10", "${digitalocean_droplet.Docker01.ipv4_address}"]
   }
 
-  ### Allow Inbound to 2374 (AUTOSSH)
-  inbound_rule {
-    protocol         = "tcp"
-    port_range       = "2374"
-    source_addresses = ["203.0.113.10", "${digitalocean_droplet.Docker01.ipv4_address}"]
-  }
-
-  ### Allow Inbound to 2375 (AUTOSSH)
-  inbound_rule {
-    protocol         = "tcp"
-    port_range       = "2375"
-    source_addresses = ["203.0.113.10", "${digitalocean_droplet.Docker01.ipv4_address}"]
-  }
-
-
-
   ### Allow Inbound ICMP
   inbound_rule {
     protocol         = "icmp"
@@ -504,7 +488,7 @@ resource "digitalocean_firewall" "docker03_firewall" {
   inbound_rule {
     protocol         = "tcp"
     port_range       = "22"
-    source_addresses = ["203.0.113.11"]
+    source_addresses = ["203.0.113.11", "${digitalocean_droplet.Docker01.ipv4_address}"]
   }
 
  ## Outbound Rules (allow to any)
