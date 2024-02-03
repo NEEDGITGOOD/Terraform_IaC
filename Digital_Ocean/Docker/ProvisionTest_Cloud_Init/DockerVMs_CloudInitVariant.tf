@@ -123,7 +123,7 @@ resource "digitalocean_firewall" "netbox_firewall" {
   ### Allow Inbound ICMP
   inbound_rule {
     protocol         = "icmp"
-    source_addresses = ["203.0.113.10"]
+    source_addresses = ["203.0.113.10", "${digitalocean_droplet.Docker01.ipv4_address}"]
   }
 
 
