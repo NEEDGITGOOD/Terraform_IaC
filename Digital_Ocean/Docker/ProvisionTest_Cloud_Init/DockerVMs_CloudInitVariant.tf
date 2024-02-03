@@ -112,11 +112,18 @@ resource "digitalocean_firewall" "netbox_firewall" {
 
  ## Inbound Rules
 
+  ### Allow Inbound ssh from jumpbox
+  inbound_rule {
+    protocol         = "tcp"
+    port_range       = "22"
+    source_addresses = ["203.0.113.11"]
+  }
+
   ### Allow Inbound HTTPS (443)
   inbound_rule {
     protocol         = "tcp"
     port_range       = "443"
-    source_addresses = ["203.0.113.10"]
+    source_addresses = ["203.0.113.10", "${digitalocean_droplet.Docker01.ipv4_address}"]
   }
 
   ### Allow Inbound ICMP
@@ -125,12 +132,7 @@ resource "digitalocean_firewall" "netbox_firewall" {
     source_addresses = ["203.0.113.10"]
   }
 
-  ### Allow Inbound ssh from jumpbox
-  inbound_rule {
-    protocol         = "tcp"
-    port_range       = "22"
-    source_addresses = ["203.0.113.11"]
-  }
+
 
  ## Outbound Rules (allow to any)
 
