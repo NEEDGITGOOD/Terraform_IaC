@@ -53,7 +53,15 @@ mkdir -p ./ssh && ssh-keygen -t rsa -b 4096 -f ./ssh/myKey.pem -q -N ""
 terraform init
 ````
 
-6. terraform apply
+6. Replace the placeholders
+
+Passwords, API keys and IP addresses in this repo are placeholders. Set your own values before applying:
+
+````bash
+grep -rnE "CHANGE_ME_|YOUR_OPENWEATHER|203\.0\.113\." .
+````
+
+7. terraform apply
 
 ````
 terraform apply -var "do_token=${DO_PAT}"
